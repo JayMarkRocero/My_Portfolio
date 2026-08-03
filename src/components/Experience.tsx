@@ -1,3 +1,5 @@
+import { GraduationCap, Briefcase, Code2, Building2 } from 'lucide-react'
+
 // ─── Experience Section ──────────────────────────────────────────────────────
 // Edit: add entries to each category array below.
 
@@ -12,73 +14,63 @@ type ExperienceEntry = {
 
 const academic: ExperienceEntry[] = [
   {
-    title: 'Capstone Project — Smart Inventory System',
-    org: 'University of Technology',
-    period: '2024 – Present',
+    title: 'Capstone — Inventory & POS System for Rosario Dairy',
+    org: 'BSIT Capstone Project',
+    period: '2025 – Present',
     description:
-      'Developing a full-stack inventory management system with barcode scanning, real-time stock tracking, and PDF report generation for our thesis project.',
-    tech: ['React', 'Laravel', 'MySQL', 'Chart.js'],
+      'Building an integrated inventory and point-of-sale system with predictive analytics for a family-owned dairy business, as the frontend developer on a small team.',
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts'],
     color: '#7c3aed',
   },
   {
-    title: 'Web Development Course Project',
-    org: 'University of Technology',
-    period: '2023',
+    title: 'ISP Monitoring System',
+    org: 'IT 222 Course Project',
+    period: '2024',
     description:
-      'Built a social media web app with authentication, posts, comments, and follow system as a semester-long project.',
-    tech: ['PHP', 'MySQL', 'Bootstrap', 'jQuery'],
+      'Built a Flask-based monitoring system covering stored procedures, database views, audit logging, and password hashing as part of a group project.',
+    tech: ['Flask', 'Python', 'SQL'],
     color: '#a78bfa',
   },
   {
-    title: 'Database Systems Final Project',
-    org: 'University of Technology',
-    period: '2022',
+    title: 'Containerization Coursework (Red Hat DO188)',
+    org: 'Service Management Coursework',
+    period: '2024',
     description:
-      'Designed and implemented a normalized relational database for a library management system, including stored procedures, triggers, and a PHP frontend.',
-    tech: ['MySQL', 'PHP', 'ER Modeling'],
+      'Worked through Podman lab exercises covering namespaces, cgroups, OCI images, and building and pushing container images to a private registry.',
+    tech: ['Podman', 'Containers', 'Kubernetes concepts'],
     color: '#c4b5fd',
   },
 ]
 
-const freelance: ExperienceEntry[] = [
-  {
-    title: 'E-Commerce Website',
-    org: 'Freelance Client — Local Business',
-    period: '2024',
-    description:
-      'Built a product catalogue and order system for a local clothing brand. Included an admin panel for inventory and order management.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-    color: '#06b6d4',
-  },
-  {
-    title: 'Company Profile Website',
-    org: 'Freelance Client — Construction Firm',
-    period: '2023',
-    description:
-      'Designed and developed a responsive company profile website with a project portfolio, contact form, and Google Maps integration.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'EmailJS'],
-    color: '#67e8f9',
-  },
-]
+const freelance: ExperienceEntry[] = []
 
 const personal: ExperienceEntry[] = [
   {
-    title: 'Open Source Contributions',
-    org: 'GitHub',
-    period: '2023 – Present',
+    title: 'VisionAI — Camera Vision Analysis App',
+    org: 'Personal Project',
+    period: '2025',
     description:
-      'Contributing bug fixes and documentation improvements to several React and Node.js open-source projects.',
-    tech: ['React', 'TypeScript', 'GitHub'],
-    color: '#86efac',
+      'A camera app that captures photos and uses Google Gemini to analyze and describe what it sees, with scan history stored in Supabase.',
+    tech: ['React Native', 'Expo', 'TypeScript', 'Gemini API'],
+    color: '#06b6d4',
   },
   {
-    title: 'Personal Projects Portfolio',
-    org: 'Self-Directed',
-    period: '2022 – Present',
+    title: 'Recipe Finder',
+    org: 'Personal Project',
+    period: '2025',
     description:
-      'Continuously building and shipping side projects to explore new technologies, from mobile apps to API services.',
-    tech: ['React Native', 'Next.js', 'Supabase'],
-    color: '#f59e0b',
+      'A Flutter recipe app with search, dietary filters, a serving size calculator, and full CRUD for custom recipes, built to practice Flutter and clean architecture.',
+    tech: ['Flutter', 'Dart', 'Provider'],
+    color: '#67e8f9',
+  },
+  {
+    title: 'Practice & GitHub Uploads',
+    org: 'Self-Directed',
+    period: '2024 – Present',
+    description:
+      "Smaller exercises and coursework practice pushed to GitHub as I work through new tools and concepts — not polished products, but a running record of what I'm learning.",
+    tech: ['React', 'Flutter', 'Git'],
+    color: '#86efac',
   },
 ]
 
@@ -86,7 +78,7 @@ const internship: ExperienceEntry[] = [
   {
     title: 'Internship — Coming Soon',
     org: 'Future Employer',
-    period: '2025',
+    period: '2026',
     description:
       'Actively seeking a software engineering or full-stack development internship. This section will be updated once I secure a placement.',
     tech: ['TBD'],
@@ -96,15 +88,21 @@ const internship: ExperienceEntry[] = [
 
 type Category = {
   label: string
-  icon: string
+  icon: React.ComponentType<{ size?: number; strokeWidth?: number }>
   entries: ExperienceEntry[]
+  emptyMessage?: string
 }
 
 const categories: Category[] = [
-  { label: 'Academic Projects', icon: '🎓', entries: academic },
-  { label: 'Freelance', icon: '💼', entries: freelance },
-  { label: 'Personal', icon: '⚡', entries: personal },
-  { label: 'Internship', icon: '🏢', entries: internship },
+  { label: 'Academic Projects', icon: GraduationCap, entries: academic },
+  {
+    label: 'Freelance',
+    icon: Briefcase,
+    entries: freelance,
+    emptyMessage: "No freelance work yet — this section will grow as opportunities come up.",
+  },
+  { label: 'Personal', icon: Code2, entries: personal },
+  { label: 'Internship', icon: Building2, entries: internship },
 ]
 
 function EntryCard({ entry }: { entry: ExperienceEntry }) {
@@ -183,6 +181,23 @@ function EntryCard({ entry }: { entry: ExperienceEntry }) {
   )
 }
 
+function EmptyState({ message }: { message: string }) {
+  return (
+    <div
+      style={{
+        borderRadius: 14,
+        padding: '20px 22px',
+        border: '1px dashed rgba(255,255,255,0.1)',
+        fontSize: 13,
+        color: '#8b8baa',
+        fontStyle: 'italic',
+      }}
+    >
+      {message}
+    </div>
+  )
+}
+
 export default function Experience() {
   return (
     <section id="experience" className="section-padding" style={{ background: 'rgba(255,255,255,0.015)' }}>
@@ -211,10 +226,10 @@ export default function Experience() {
 
         {/* Category groups */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 52 }}>
-          {categories.map(({ label, icon, entries }) => (
+          {categories.map(({ label, icon: Icon, entries, emptyMessage }) => (
             <div key={label}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
-                <span style={{ fontSize: 20 }}>{icon}</span>
+                <Icon size={20} strokeWidth={1.75} />
                 <h3
                   className="font-display"
                   style={{ margin: 0, fontSize: 20, fontWeight: 800, color: '#eeeef5' }}
@@ -224,9 +239,9 @@ export default function Experience() {
                 <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)', marginLeft: 12 }} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {entries.map((entry) => (
-                  <EntryCard key={entry.title} entry={entry} />
-                ))}
+                {entries.length > 0
+                  ? entries.map((entry) => <EntryCard key={entry.title} entry={entry} />)
+                  : <EmptyState message={emptyMessage ?? 'Nothing here yet.'} />}
               </div>
             </div>
           ))}

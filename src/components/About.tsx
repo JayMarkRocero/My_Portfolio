@@ -1,3 +1,5 @@
+import { GraduationCap, MapPin, Briefcase, Zap } from 'lucide-react'
+
 // ─── About Section ──────────────────────────────────────────────────────────
 // Edit: personal summary paragraphs, timeline entries, and quick-facts below.
 
@@ -29,10 +31,10 @@ const timeline = [
 ]
 
 const quickFacts = [
-  { icon: '🎓', label: 'Degree', value: 'BSIT (Expected 2027)' },
-  { icon: '📍', label: 'Location', value: 'Philippines' },
-  { icon: '💼', label: 'Status', value: 'Open to Opportunities' },
-  { icon: '⚡', label: 'Focus', value: 'Web & Mobile Dev' },
+  { icon: GraduationCap, label: 'Degree', value: 'BSIT (Expected 2027)' },
+  { icon: MapPin, label: 'Location', value: 'Philippines' },
+  { icon: Briefcase, label: 'Status', value: 'Open to Opportunities' },
+  { icon: Zap, label: 'Focus', value: 'Web & Mobile Dev' },
 ]
 
 export default function About() {
@@ -94,7 +96,7 @@ export default function About() {
 
             {/* Quick facts */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-              {quickFacts.map(({ icon, label, value }) => (
+              {quickFacts.map(({ icon: Icon, label, value }) => (
                 <div
                   key={label}
                   className="glass"
@@ -116,7 +118,7 @@ export default function About() {
                     ;(e.currentTarget as HTMLElement).style.borderColor = ''
                   }}
                 >
-                  <span style={{ fontSize: 20 }}>{icon}</span>
+                  <Icon size={20} strokeWidth={1.75} color="#c4b5fd" />
                   <div>
                     <p style={{ margin: 0, fontSize: 11, color: '#8b8baa' }}>{label}</p>
                     <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: '#eeeef5' }}>{value}</p>
