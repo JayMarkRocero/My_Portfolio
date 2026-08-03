@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect, useCallback } from 'react'
+import { Mail, User } from 'lucide-react'
 
 // ─── IDCard — Interactive 3D Identity Card with Lanyard ──────────────────────
 // Edit the PROFILE object below to update your personal details.
@@ -25,6 +26,23 @@ const PROFILE = {
 // To replace the photo: swap this URL with your own image URL, or
 // import your photo and use that variable instead.
 const PHOTO_PLACEHOLDER = 'assets/images/prof.jpg'  // leave empty to show avatar placeholder
+
+// ─── Brand icons as inline SVGs (not in lucide-react's current icon set) ────
+function GithubIcon({ size = 16, color = 'currentColor' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
+      <path d="M12 0c-6.63 0-12 5.37-12 12 0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58 4.76-1.59 8.19-6.09 8.19-11.39 0-6.63-5.37-12-12-12z" />
+    </svg>
+  )
+}
+
+function LinkedinIcon({ size = 16, color = 'currentColor' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
+      <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.28h-3v-4.5c0-1.07-.02-2.45-1.49-2.45-1.5 0-1.73 1.17-1.73 2.38v4.57h-3v-9h2.88v1.23h.04c.4-.76 1.38-1.56 2.85-1.56 3.04 0 3.6 2 3.6 4.59v4.74z" />
+    </svg>
+  )
+}
 
 // ─── Spring physics helpers ──────────────────────────────────────────────────
 
@@ -453,7 +471,7 @@ export default function IDCard() {
               >
                 {!PHOTO_PLACEHOLDER && (
                   <>
-                    <span style={{ fontSize: 32, position: 'relative', zIndex: 1 }}>👤</span>
+                    <User size={32} strokeWidth={1.75} color="#fff" style={{ position: 'relative', zIndex: 1 }} />
                     {/* Replace photo tip */}
                     <div
                       style={{
@@ -590,16 +608,15 @@ export default function IDCard() {
               }}
             >
               {[
-                { label: 'GH', href: PROFILE.github, color: '#a78bfa' },
-                { label: 'LI', href: PROFILE.linkedin, color: '#06b6d4' },
-                { label: '@', href: PROFILE.email, color: '#7c3aed' },
-              ].map(({ label, href, color }) => (
+                { Icon: GithubIcon, href: PROFILE.github, color: '#a78bfa' },
+                { Icon: LinkedinIcon, href: PROFILE.linkedin, color: '#06b6d4' },
+                { Icon: Mail, href: PROFILE.email, color: '#7c3aed' },
+              ].map(({ Icon, href, color }, i) => (
                 <a
-                  key={label}
+                  key={i}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono"
                   style={{
                     width: 30,
                     height: 30,
@@ -607,8 +624,6 @@ export default function IDCard() {
                     background: `${color}18`,
                     border: `1px solid ${color}30`,
                     color,
-                    fontSize: 10,
-                    fontWeight: 700,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -626,7 +641,7 @@ export default function IDCard() {
                     ;(e.currentTarget as HTMLElement).style.transform = ''
                   }}
                 >
-                  {label}
+                  <Icon size={15} strokeWidth={1.75} color={color} />
                 </a>
               ))}
             </div>
