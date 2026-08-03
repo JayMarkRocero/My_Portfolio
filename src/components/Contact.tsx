@@ -155,7 +155,7 @@ export default function Contact() {
 
             <p style={{ fontSize: 15, lineHeight: 1.75, color: 'rgba(238,238,245,0.7)', marginBottom: 36, margin: '0 0 36px' }}>
               I'm currently looking for internship opportunities, freelance projects,
-              and full-time roles starting 2025. Whether you have a project in mind
+              and full-time roles starting 2026. Whether you have a project in mind
               or just want to connect — my inbox is always open.
             </p>
 

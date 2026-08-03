@@ -16,7 +16,7 @@ const academic: ExperienceEntry[] = [
   {
     title: 'Capstone — Inventory & POS System for Rosario Dairy',
     org: 'BSIT Capstone Project',
-    period: '2025 – Present',
+    period: '2026 – Present',
     description:
       'Building an integrated inventory and point-of-sale system with predictive analytics for a family-owned dairy business, as the frontend developer on a small team.',
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts'],
@@ -25,7 +25,7 @@ const academic: ExperienceEntry[] = [
   {
     title: 'ISP Monitoring System',
     org: 'IT 222 Course Project',
-    period: '2024',
+    period: '2025',
     description:
       'Built a Flask-based monitoring system covering stored procedures, database views, audit logging, and password hashing as part of a group project.',
     tech: ['Flask', 'Python', 'SQL'],
@@ -34,7 +34,7 @@ const academic: ExperienceEntry[] = [
   {
     title: 'Containerization Coursework (Red Hat DO188)',
     org: 'Service Management Coursework',
-    period: '2024',
+    period: '2025',
     description:
       'Worked through Podman lab exercises covering namespaces, cgroups, OCI images, and building and pushing container images to a private registry.',
     tech: ['Podman', 'Containers', 'Kubernetes concepts'],
@@ -48,7 +48,7 @@ const personal: ExperienceEntry[] = [
   {
     title: 'VisionAI — Camera Vision Analysis App',
     org: 'Personal Project',
-    period: '2025',
+    period: '2026',
     description:
       'A camera app that captures photos and uses Google Gemini to analyze and describe what it sees, with scan history stored in Supabase.',
     tech: ['React Native', 'Expo', 'TypeScript', 'Gemini API'],
@@ -57,7 +57,7 @@ const personal: ExperienceEntry[] = [
   {
     title: 'Recipe Finder',
     org: 'Personal Project',
-    period: '2025',
+    period: '2026',
     description:
       'A Flutter recipe app with search, dietary filters, a serving size calculator, and full CRUD for custom recipes, built to practice Flutter and clean architecture.',
     tech: ['Flutter', 'Dart', 'Provider'],
@@ -66,7 +66,7 @@ const personal: ExperienceEntry[] = [
   {
     title: 'Practice & GitHub Uploads',
     org: 'Self-Directed',
-    period: '2024 – Present',
+    period: '2024 - Present',
     description:
       "Smaller exercises and coursework practice pushed to GitHub as I work through new tools and concepts — not polished products, but a running record of what I'm learning.",
     tech: ['React', 'Flutter', 'Git'],
