@@ -1,36 +1,83 @@
 import { useState } from 'react'
+import emailjs from '@emailjs/browser'
+import { Mail } from 'lucide-react'
 
 // ─── Contact Section ─────────────────────────────────────────────────────────
 // Edit: update email, LinkedIn, GitHub URLs and availability text below.
 
 const contactInfo = {
-  email: 'yourname@email.com',           // ← update
-  linkedin: 'https://linkedin.com/in/yourname', // ← update
-  github: 'https://github.com/yourname',        // ← update
-  facebook: 'https://facebook.com/yourname',    // ← update (optional)
+  email: 'rocerojaymark31@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/jay-mark-rocero-54391137b/',
+  github: 'https://github.com/JayMarkRocero',
+  facebook: 'https://www.facebook.com/jaymark.rocero',
   availability: 'Open for internships, freelance & full-time roles',
+}
+
+// ── EmailJS config — get these from your EmailJS dashboard ──
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+// ── Brand icons as inline SVGs (not in lucide-react's current icon set) ──
+function LinkedinIcon({ size = 20, color = 'currentColor' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
+      <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.28h-3v-4.5c0-1.07-.02-2.45-1.49-2.45-1.5 0-1.73 1.17-1.73 2.38v4.57h-3v-9h2.88v1.23h.04c.4-.76 1.38-1.56 2.85-1.56 3.04 0 3.6 2 3.6 4.59v4.74z" />
+    </svg>
+  )
+}
+
+function GithubIcon({ size = 20, color = 'currentColor' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
+      <path d="M12 0c-6.63 0-12 5.37-12 12 0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58 4.76-1.59 8.19-6.09 8.19-11.39 0-6.63-5.37-12-12-12z" />
+    </svg>
+  )
+}
+
+function FacebookIcon({ size = 20, color = 'currentColor' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
+      <path d="M22 12c0-5.52-4.48-10-10-10s-10 4.48-10 10c0 4.99 3.66 9.13 8.44 9.88v-6.99h-2.54v-2.89h2.54v-2.2c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99c4.78-.75 8.44-4.89 8.44-9.88z" />
+    </svg>
+  )
 }
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('sending')
-    // Replace with your actual form submission logic (EmailJS, Formspree, etc.)
-    setTimeout(() => setStatus('sent'), 1500)
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message,
+        },
+        EMAILJS_PUBLIC_KEY
+      )
+      setStatus('sent')
+    } catch (err) {
+      console.error('EmailJS error:', err)
+      setStatus('error')
+    }
   }
 
   const links = [
-    { label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}`, icon: '✉️', color: '#7c3aed' },
-    { label: 'LinkedIn', value: 'linkedin.com/in/yourname', href: contactInfo.linkedin, icon: '💼', color: '#06b6d4' },
-    { label: 'GitHub', value: 'github.com/yourname', href: contactInfo.github, icon: '🐙', color: '#a78bfa' },
-    { label: 'Facebook', value: 'facebook.com/yourname', href: contactInfo.facebook, icon: '📘', color: '#67e8f9' },
+    { label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}`, icon: Mail, color: '#7c3aed' },
+    { label: 'LinkedIn', value: 'linkedin.com/in/jay-mark-rocero', href: contactInfo.linkedin, icon: LinkedinIcon, color: '#06b6d4' },
+    { label: 'GitHub', value: 'github.com/JayMarkRocero', href: contactInfo.github, icon: GithubIcon, color: '#a78bfa' },
+    { label: 'Facebook', value: 'facebook.com/jaymark.rocero', href: contactInfo.facebook, icon: FacebookIcon, color: '#67e8f9' },
   ]
 
   const inputStyle: React.CSSProperties = {
@@ -114,9 +161,9 @@ export default function Contact() {
 
             {/* Contact links */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {links.map(({ label, value, href, icon, color }) => (
-                <a
-                  key={label}
+              {links.map(({ label, value, href, icon: Icon, color }) => (
+                
+                <a key={label}
                   href={href}
                   target="_blank"
                   rel="noreferrer"
@@ -144,7 +191,7 @@ export default function Contact() {
                     el.style.transform = ''
                   }}
                 >
-                  <span style={{ fontSize: 20 }}>{icon}</span>
+                  <Icon size={20} color={color} />
                   <div>
                     <p style={{ margin: 0, fontSize: 11, color: '#8b8baa', letterSpacing: '0.04em' }}>{label}</p>
                     <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color }}>
@@ -204,7 +251,7 @@ export default function Contact() {
                       value={form.name}
                       onChange={handleChange}
                       required
-                      placeholder="John Doe"
+                      placeholder="Jay"
                       style={inputStyle}
                       onFocus={(e) => ((e.target as HTMLElement).style.borderColor = 'rgba(124,58,237,0.5)')}
                       onBlur={(e) => ((e.target as HTMLElement).style.borderColor = 'rgba(255,255,255,0.1)')}
@@ -220,7 +267,7 @@ export default function Contact() {
                       value={form.email}
                       onChange={handleChange}
                       required
-                      placeholder="john@example.com"
+                      placeholder="jay@example.com"
                       style={inputStyle}
                       onFocus={(e) => ((e.target as HTMLElement).style.borderColor = 'rgba(124,58,237,0.5)')}
                       onBlur={(e) => ((e.target as HTMLElement).style.borderColor = 'rgba(255,255,255,0.1)')}
@@ -264,6 +311,11 @@ export default function Contact() {
                     onBlur={(e) => ((e.target as HTMLElement).style.borderColor = 'rgba(255,255,255,0.1)')}
                   />
                 </div>
+                {status === 'error' && (
+                  <p style={{ color: '#f87171', fontSize: 13, marginBottom: 14 }}>
+                    Something went wrong sending your message. Please try again, or email me directly.
+                  </p>
+                )}
                 <button
                   type="submit"
                   disabled={status === 'sending'}

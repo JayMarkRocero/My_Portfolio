@@ -36,7 +36,7 @@ const projects: Project[] = [
       'Keeping a large set of admin and staff pages visually consistent — filters, tables, and pagination — across a team codebase inherited from a Figma scaffold export.',
     solution:
       'Built a shared component library with a centralized color system and a reusable enhanced table (with export, count, and pagination props), and standardized a fixed filter-row layout across every page.',
-    github: '#', // TODO: add your capstone repo link (or leave # if private)
+    github: 'https://github.com/JayMarkRocero/Rosario-Dairy-Capstone', // TODO: add your capstone repo link (or leave # if private)
     accent: '#7c3aed',
     emoji: '🥛',
   },
@@ -57,12 +57,12 @@ const projects: Project[] = [
       'Handling device-specific quirks — a tablet-detection bug triggered by landscape rotation, a deprecated Gemini model, and a changed expo-file-system API.',
     solution:
       'Migrated to the current Gemini 2.5 Flash model, patched the file-system calls to the new API, and fixed orientation-based layout detection and scroll behavior for cut-off content.',
-    github: '#', // TODO: add your VisionAI repo link
+    github: 'https://github.com/JayMarkRocero/vision-ai', // TODO: add your VisionAI repo link
     accent: '#06b6d4',
     emoji: '📷',
   },
   {
-    title: 'Recipe Finder',
+    title: 'Food Finder',
     category: 'Mobile App',
     description:
       'A Flutter recipe app for browsing, filtering, and managing recipes, built as an individual learning project with a clean, provider-based architecture.',
@@ -77,7 +77,7 @@ const projects: Project[] = [
     challenge: 'Structuring the app so filtering, custom recipes, and static seed data could all coexist cleanly.',
     solution:
       'Used Provider for state management with a clean architecture split into models, providers, screens, and widgets, and shipped builds through GitHub Actions to work around limited local hardware.',
-    github: '#', // TODO: add your Recipe Finder repo link
+    github: 'https://github.com/JayMarkRocero/food_finder', // TODO: add your Recipe Finder repo link
     accent: '#86efac',
     emoji: '🍳',
   },
