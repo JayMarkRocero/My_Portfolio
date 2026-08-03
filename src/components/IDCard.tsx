@@ -22,17 +22,6 @@ const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/jay-mark-rocero-54391137b/',
   email: 'mailto:rocerojaymark31@gmail.com',
 }
-
-// ─── IMAGE PATH — FIXED FOR VERCEL ──────────────────────────────────────────
-// The image must live inside your project's `public/` folder, e.g.:
-//   public/assets/images/prof.jpg
-// Reference it with a LEADING SLASH so it resolves from the site root on
-// every route/deploy (this was the bug — a relative path without "/" breaks
-// on any route that isn't the homepage, and often breaks entirely on Vercel).
-// If your image instead lives in `src/assets/...`, delete this line and use
-// an import instead:
-//   import profPhoto from '../assets/images/prof.jpg'
-//   const PHOTO_PLACEHOLDER = profPhoto
 const PHOTO_PLACEHOLDER = '/assets/images/prof.jpg'  // leave empty string to show avatar placeholder
 
 // ─── Brand icons as inline SVGs (not in lucide-react's current icon set) ────
