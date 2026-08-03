@@ -22,7 +22,7 @@ const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/jay-mark-rocero-54391137b/',
   email: 'mailto:rocerojaymark31@gmail.com',
 }
-const PHOTO_PLACEHOLDER = '/assets/images/prof.jpg'  // leave empty string to show avatar placeholder
+const PHOTO_PLACEHOLDER = 'public/assets/images/prof.jpg'  // leave empty string to show avatar placeholder
 
 // ─── Brand icons as inline SVGs (not in lucide-react's current icon set) ────
 function GithubIcon({ size = 16, color = 'currentColor' }: { size?: number; color?: string }) {
