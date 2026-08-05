@@ -25,7 +25,7 @@ const academic: ExperienceEntry[] = [
   {
     title: 'ISP Monitoring System',
     org: 'IT 222 Course Project',
-    period: '2025',
+    period: '2026',
     description:
       'Built a Flask-based monitoring system covering stored procedures, database views, audit logging, and password hashing as part of a group project.',
     tech: ['Flask', 'Python', 'SQL'],
@@ -34,7 +34,7 @@ const academic: ExperienceEntry[] = [
   {
     title: 'Containerization Coursework (Red Hat DO188)',
     org: 'Service Management Coursework',
-    period: '2025',
+    period: '2026',
     description:
       'Worked through Podman lab exercises covering namespaces, cgroups, OCI images, and building and pushing container images to a private registry.',
     tech: ['Podman', 'Containers', 'Kubernetes concepts'],

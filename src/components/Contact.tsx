@@ -356,18 +356,11 @@ export default function Contact() {
         }}
       >
         <span className="font-display gradient-text" style={{ fontSize: 20, fontWeight: 800 }}>
-          &lt;Dev/&gt;
+          &lt; Jay &gt;
         </span>
         <p style={{ margin: 0, fontSize: 13, color: '#8b8baa' }}>
-          © 2025 Your Name · Built with React & Tailwind CSS
+          © 2026 Jay Mark · Built with React & Tailwind CSS
         </p>
-        <div style={{ display: 'flex', gap: 16 }}>
-          {['Privacy', 'Terms'].map((l) => (
-            <a key={l} href="#" style={{ textDecoration: 'none', fontSize: 13, color: '#8b8baa' }}>
-              {l}
-            </a>
-          ))}
-        </div>
       </div>
 
       <style>{`
