@@ -349,16 +349,13 @@ export default function Contact() {
           paddingTop: 40,
           borderTop: '1px solid rgba(255,255,255,0.06)',
           display: 'flex',
-          justifyContent: 'space-between',
+          justifyContent: 'center',
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 16,
         }}
       >
-        <span className="font-display gradient-text" style={{ fontSize: 20, fontWeight: 800 }}>
-          &lt; Jay &gt;
-        </span>
-        <p style={{ margin: 0, fontSize: 13, color: '#8b8baa' }}>
+        <p style={{ margin: 0, fontSize: 13, color: '#8b8baa', textAlign: 'center' }}>
           © 2026 Jay Mark · Built with React & Tailwind CSS
         </p>
       </div>
