@@ -1,175 +1,161 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import {
+  Moon,
+  Sun,
+  UserRound,
+  BriefcaseBusiness,
+  GraduationCap,
+  Trophy,
+  FolderKanban,
+  Shapes,
+  BadgeCheck,
+  Mail,
+} from 'lucide-react'
+import { SiGithub } from 'react-icons/si'
+import { FaLinkedin } from 'react-icons/fa'
 
-const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+type NavbarProps = {
+  theme: 'light' | 'dark'
+  onThemeChange: () => void
+}
+
+const links = [
+  { label: 'About', href: '#about', icon: UserRound },
+  { label: 'Experience', href: '#experience', icon: BriefcaseBusiness },
+  { label: 'Education', href: '#education', icon: GraduationCap },
+  { label: 'Achievements', href: '#achievements', icon: Trophy },
+  { label: 'Projects', href: '#projects', icon: FolderKanban },
+  { label: 'Skills', href: '#skills', icon: Shapes },
+  { label: 'Certifications', href: '#certifications', icon: BadgeCheck },
+  { label: 'Contact', href: '#contact', icon: Mail },
 ]
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState('')
-  const [menuOpen, setMenuOpen] = useState(false)
+export default function Navbar({ theme, onThemeChange }: NavbarProps) {
+  const [active, setActive] = useState('#hero')
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const targets = ['#hero', ...links.map(({ href }) => href)]
+      .map((selector) => document.querySelector(selector))
+      .filter(Boolean) as Element[]
 
-  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive('#' + e.target.id)
-        })
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible?.target.id) setActive(`#${visible.target.id}`)
       },
-      { rootMargin: '-40% 0px -55% 0px' }
+      { rootMargin: '-28% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] },
     )
-    navLinks.forEach(({ href }) => {
-      const el = document.querySelector(href)
-      if (el) observer.observe(el)
-    })
+
+    targets.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
   }, [])
 
   return (
-    <nav
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 100,
-        padding: scrolled ? '12px 24px' : '20px 24px',
-        transition: 'all 0.4s ease',
-        background: scrolled
-          ? 'rgba(7, 7, 15, 0.85)'
-          : 'transparent',
-        backdropFilter: scrolled ? 'blur(24px)' : 'none',
-        WebkitBackdropFilter: scrolled ? 'blur(24px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : 'none',
-      }}
-    >
-      <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {/* Logo */}
-        <a href="#" style={{ textDecoration: 'none' }}>
-          <span
-            className="font-display gradient-text"
-            style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em' }}
-          >
-            &lt; Jay Mark &gt;
-          </span>
+    <>
+      <nav className="sidebar" aria-label="Primary navigation">
+        <a
+          className={active === '#hero' ? 'sidebar-mark active' : 'sidebar-mark'}
+          href="#hero"
+          aria-label="Back to top"
+        >
+          JM
         </a>
-
-        {/* Desktop links */}
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }} className="hidden-mobile">
-          {navLinks.map(({ label, href }) => (
+        <div className="sidebar-links">
+          {links.map(({ label, href, icon: Icon }) => (
             <a
               key={href}
               href={href}
-              style={{
-                textDecoration: 'none',
-                padding: '6px 14px',
-                borderRadius: 8,
-                fontSize: 14,
-                fontWeight: 500,
-                color: active === href ? '#c4b5fd' : 'rgba(238,238,245,0.65)',
-                background: active === href ? 'rgba(124,58,237,0.15)' : 'transparent',
-                border: active === href ? '1px solid rgba(124,58,237,0.3)' : '1px solid transparent',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                if (active !== href) {
-                  ;(e.currentTarget as HTMLElement).style.color = '#eeeef5'
-                  ;(e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (active !== href) {
-                  ;(e.currentTarget as HTMLElement).style.color = 'rgba(238,238,245,0.65)'
-                  ;(e.currentTarget as HTMLElement).style.background = 'transparent'
-                }
-              }}
+              className={active === href ? 'nav-item active' : 'nav-item'}
+              aria-label={label}
+              aria-current={active === href ? 'true' : undefined}
             >
-              {label}
+              <Icon size={18} strokeWidth={1.8} />
+              <span className="nav-tooltip">{label}</span>
             </a>
           ))}
+        </div>
+        <div className="sidebar-bottom">
           <a
-            href="#contact"
-            className="btn-shimmer"
-            style={{
-              textDecoration: 'none',
-              padding: '7px 18px',
-              borderRadius: 8,
-              fontSize: 14,
-              fontWeight: 600,
-              color: '#fff',
-              marginLeft: 8,
-            }}
+            className="nav-item"
+            href="https://github.com/JayMarkRocero"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
           >
-            Hire Me
+            <SiGithub size={18} />
+            <span className="nav-tooltip">GitHub</span>
           </a>
+          <a
+            className="nav-item"
+            href="https://www.linkedin.com/in/jay-mark-rocero-54391137b/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <FaLinkedin size={18} />
+            <span className="nav-tooltip">LinkedIn</span>
+          </a>
+          <button
+            className="nav-item"
+            type="button"
+            onClick={onThemeChange}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}
+            <span className="nav-tooltip">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          className="show-mobile"
-          onClick={() => setMenuOpen(!menuOpen)}
-          style={{
-            background: 'rgba(255,255,255,0.06)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: 8,
-            padding: '8px 10px',
-            cursor: 'pointer',
-            color: '#eeeef5',
-            fontSize: 18,
-          }}
-        >
-          {menuOpen ? '✕' : '☰'}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div
-          className="glass-strong"
-          style={{
-            margin: '12px 24px 0',
-            borderRadius: 12,
-            padding: '16px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 4,
-          }}
-        >
-          {navLinks.map(({ label, href }) => (
-            <a
-              key={href}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              style={{
-                textDecoration: 'none',
-                padding: '10px 14px',
-                borderRadius: 8,
-                fontSize: 15,
-                fontWeight: 500,
-                color: active === href ? '#c4b5fd' : '#eeeef5',
-                background: active === href ? 'rgba(124,58,237,0.2)' : 'transparent',
+      <nav className="mobile-nav" aria-label="Mobile navigation">
+        <a href="#hero" className="mobile-brand" aria-label="Back to top">
+          JM
+        </a>
+        <div className="mobile-nav-actions">
+          <button
+            type="button"
+            className="mobile-nav-btn mobile-theme-btn"
+            onClick={onThemeChange}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
+          </button>
+          <button
+            type="button"
+            className="mobile-nav-btn"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
+        {mobileOpen && (
+          <div className="mobile-menu">
+            {links.map(({ label, href }) => (
+              <a
+                key={href}
+                href={href}
+                className={active === href ? 'active' : undefined}
+                onClick={() => setMobileOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                onThemeChange()
+                setMobileOpen(false)
               }}
             >
-              {label}
-            </a>
-          ))}
-        </div>
-      )}
-
-      <style>{`
-        @media (min-width: 769px) { .show-mobile { display: none !important; } }
-        @media (max-width: 768px) { .hidden-mobile { display: none !important; } }
-      `}</style>
-    </nav>
+              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            </button>
+          </div>
+        )}
+      </nav>
+    </>
   )
 }
