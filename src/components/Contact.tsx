@@ -75,7 +75,6 @@ export default function Contact() {
             )}
           </div>
         </Reveal>
-        <footer className="site-footer">© 2026 Jay Mark A. Rocero · Built with React & TypeScript</footer>
       </div>
     </section>
   )

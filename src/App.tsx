@@ -10,6 +10,7 @@ import Achievements from './components/Achievements'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import LoadingScreen from './components/LoadingScreen'
+import VisitorCounter from './components/VisitorCounter'
 
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -64,6 +65,7 @@ export default function App() {
         <Certifications />
         <Contact />
       </main>
+      <VisitorCounter />
     </div>
   )
 }
