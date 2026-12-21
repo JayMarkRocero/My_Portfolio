@@ -8,16 +8,16 @@ const experiences = [
     description: 'Frontend development for an inventory and point-of-sale system, including staff-facing pages, role-based access, inventory workflows, and analytics dashboards.',
   },
   {
-    period: '2024',
-    title: 'ISP Monitoring System',
-    type: 'IT 222 Course Project',
-    description: 'Group project covering stored procedures, database views, audit logging, and password hashing using Flask, Python, and SQL.',
-  },
-  {
     period: '2026',
     title: 'Containerization Coursework',
     type: 'Service Management Coursework',
     description: 'Red Hat DO188 Podman exercises covering namespaces, cgroups, OCI images, and private container registries.',
+  },
+  {
+    period: '2024',
+    title: 'ISP Monitoring System',
+    type: 'IT 222 Course Project',
+    description: 'Group project covering stored procedures, database views, audit logging, and password hashing using Flask, Python, and SQL.',
   },
   {
     period: '2024 — PRESENT',
