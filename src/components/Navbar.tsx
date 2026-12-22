@@ -110,6 +110,14 @@ export default function Navbar({ theme, onThemeChange }: NavbarProps) {
         </div>
       </nav>
 
+      {mobileOpen && (
+        <div
+          className="mobile-menu-backdrop"
+          aria-hidden="true"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
       <nav className="mobile-nav" aria-label="Mobile navigation">
         <a href="#hero" className="mobile-brand" aria-label="Back to top">
           JM
@@ -144,15 +152,6 @@ export default function Navbar({ theme, onThemeChange }: NavbarProps) {
                 {label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                onThemeChange()
-                setMobileOpen(false)
-              }}
-            >
-              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            </button>
           </div>
         )}
       </nav>

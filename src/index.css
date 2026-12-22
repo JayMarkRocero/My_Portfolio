@@ -188,7 +188,7 @@ body {
 @media (max-width: 768px) {
   .page-main {
     margin-left: 0;
-    padding-bottom: 76px;
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
   }
   .section-padding {
     padding: 72px 20px;
@@ -300,7 +300,8 @@ body {
   opacity: 1;
   transform: translateX(0);
 }
-.mobile-nav {
+.mobile-nav,
+.mobile-menu-backdrop {
   display: none;
 }
 
@@ -589,22 +590,36 @@ body {
   .sidebar {
     display: none;
   }
+  .mobile-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(15, 23, 42, 0.28);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
   .mobile-nav {
     position: fixed;
     z-index: 100;
     left: 12px;
     right: 12px;
-    bottom: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     height: 54px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 7px;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--border) 85%, var(--accent) 15%);
     border-radius: 10px;
-    background: var(--card);
-    box-shadow: var(--card-shadow);
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
     transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  :root[data-theme='dark'] .mobile-nav {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
   }
   .mobile-brand {
     width: 38px;
@@ -669,11 +684,14 @@ body {
   }
   .hero-section {
     min-height: auto;
-    padding: 56px 20px 72px;
+    padding: 28px 20px 64px;
   }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 32px;
+  }
+  .availability {
+    margin-bottom: 14px;
   }
   .hero-copy h1 {
     font-size: clamp(46px, 15vw, 68px);
@@ -1350,7 +1368,7 @@ body {
     padding-bottom: 124px;
   }
   .visitor-counter {
-    bottom: 74px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     padding: 6px 12px;
     font-size: 11px;
   }
