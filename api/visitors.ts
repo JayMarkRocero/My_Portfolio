@@ -1,49 +1,66 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { createClient } from 'redis'
 
 const VISITOR_KEY = 'portfolio:pageviews'
 
-function getKvConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN
-  if (!url || !token) return null
-  return { url: url.replace(/\/+$/, ''), token }
+function buildClient(url: string) {
+  return createClient({
+    url,
+    socket: {
+      connectTimeout: 5000,
+    },
+  })
 }
 
-async function callKv(url: string, token: string, command: 'INCR' | 'GET') {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify([command, VISITOR_KEY]),
-  })
-  if (!res.ok) {
-    throw new Error(`KV request failed with status ${res.status}`)
+type RedisClient = ReturnType<typeof buildClient>
+
+let cachedClient: RedisClient | null = null
+
+async function getRedisClient(url: string): Promise<RedisClient> {
+  if (cachedClient && cachedClient.isOpen) {
+    return cachedClient
   }
-  const data = (await res.json()) as { result?: number | string | null }
-  const count = Number(data.result ?? 0)
-  return Number.isFinite(count) ? count : 0
+
+  const client = buildClient(url)
+
+  client.on('error', (err) => {
+    console.error('Redis client error:', err)
+  })
+
+  await client.connect()
+  cachedClient = client
+  return client
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   res.setHeader('Content-Type', 'application/json')
   res.setHeader('Cache-Control', 'no-store')
 
-  const kv = getKvConfig()
-  if (!kv) {
+  const redisUrl = process.env.REDIS_URL
+  if (!redisUrl) {
     res.statusCode = 200
-    res.end(JSON.stringify({ count: null, configured: false, metric: 'page_views' }))
+    res.end(
+      JSON.stringify({
+        count: null,
+        configured: false,
+        metric: 'page_views',
+        reason: 'missing_redis_url',
+      }),
+    )
     return
   }
 
   try {
-    const command = req.method === 'POST' ? 'INCR' : 'GET'
-    const count = await callKv(kv.url, kv.token, command)
+    const client = await getRedisClient(redisUrl)
+    const rawCount =
+      req.method === 'POST' ? await client.incr(VISITOR_KEY) : Number((await client.get(VISITOR_KEY)) ?? 0)
+    const count = Number.isFinite(Number(rawCount)) ? Number(rawCount) : 0
+
     res.statusCode = 200
     res.end(JSON.stringify({ count, configured: true, metric: 'page_views' }))
   } catch (error) {
     console.error('Page view counter error:', error)
+    cachedClient = null
     res.statusCode = 500
     res.end(
       JSON.stringify({
