@@ -31,12 +31,12 @@ export default function Contact() {
       <div className="content-shell">
         <Reveal>
           <header className="section-header">
-            <p>08 / CONTACT</p>
+            <p>07 / CONTACT</p>
             <h2>Let's build <span>something together.</span></h2>
           </header>
         </Reveal>
-        <Reveal delay={80}>
-          <div className="contact-layout">
+        <div className="contact-layout">
+          <Reveal variant="left" delay={70}>
             <div className="contact-copy">
               <p className="availability"><span /> Open for internships, freelance, and full-time roles</p>
               <p>Have a project, internship opportunity, or an interesting challenge? Send a message and I'll get back to you.</p>
@@ -46,6 +46,8 @@ export default function Contact() {
                 <a href="https://www.linkedin.com/in/jay-mark-rocero-54391137b/" target="_blank" rel="noreferrer"><FaLinkedin size={17} /><div><small>LinkedIn</small><strong>Jay Mark Rocero</strong></div></a>
               </div>
             </div>
+          </Reveal>
+          <Reveal variant="right" delay={120}>
             {status === 'sent' ? (
               <div className="contact-form success">
                 <h3>Message sent.</h3>
@@ -73,8 +75,8 @@ export default function Contact() {
                 <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending...' : 'Send message'}</button>
               </form>
             )}
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

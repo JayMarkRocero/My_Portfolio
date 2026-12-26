@@ -18,7 +18,7 @@ export default function IDCard() {
         </div>
         <div className="identity-details">
           <p className="identity-name">Jay Mark A. Rocero</p>
-          <p className="identity-title">Full-stack developer</p>
+          <p className="identity-title">Aspiring Frontend Developer</p>
           <dl>
             <div><dt>PROGRAM</dt><dd>BSIT · Service Management</dd></div>
             <div><dt>UNIVERSITY</dt><dd>Batangas State University</dd></div>

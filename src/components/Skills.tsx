@@ -1,11 +1,51 @@
 import Reveal from './Reveal'
 
-const groups = [
-  { title: 'Programming languages', skills: ['JavaScript', 'TypeScript', 'Python', 'PHP', 'Dart'] },
-  { title: 'Frontend development', skills: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS', 'React Native', 'Flutter', 'Expo'] },
-  { title: 'Backend development', skills: ['Node.js', 'Flask', 'REST APIs'] },
-  { title: 'Database', skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Firebase', 'Supabase'] },
-  { title: 'Development tools', skills: ['Git', 'GitHub', 'Docker', 'Podman', 'VS Code', 'Postman', 'Figma', 'Vercel', 'AWS basics'] },
+type SkillGroup = {
+  title: string
+  level: 'Used in Projects' | 'Studied & Practiced' | 'Tools & Local Environment'
+  note?: string
+  skills: string[]
+}
+
+const groups: SkillGroup[] = [
+  {
+    title: 'Frontend Development',
+    level: 'Used in Projects',
+    skills: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+  },
+  {
+    title: 'Mobile Development',
+    level: 'Used in Projects',
+    skills: ['Flutter', 'Dart'],
+  },
+  {
+    title: 'Backend Fundamentals',
+    level: 'Studied & Practiced',
+    note: 'Studied through academic coursework and practice exercises.',
+    skills: ['PHP', 'Laravel', 'Python', 'Django'],
+  },
+  {
+    title: 'Database Management',
+    level: 'Studied & Practiced',
+    note: 'Practiced SQL queries, schema design, and local database setup.',
+    skills: ['PostgreSQL', 'MySQL'],
+  },
+  {
+    title: 'Software Quality Assurance',
+    level: 'Studied & Practiced',
+    skills: [
+      'Software Testing Fundamentals',
+      'Test Case Preparation',
+      'Bug Identification & Reporting',
+      'Basic Software Testing Practices',
+    ],
+  },
+  {
+    title: 'Development Tools & Local Environment',
+    level: 'Tools & Local Environment',
+    note: 'XAMPP is used as a local MySQL development environment.',
+    skills: ['Git', 'GitHub', 'Visual Studio Code', 'XAMPP (Local MySQL)'],
+  },
 ]
 
 export default function Skills() {
@@ -18,18 +58,24 @@ export default function Skills() {
             <h2>My technical <span>toolkit.</span></h2>
           </header>
         </Reveal>
-        <Reveal delay={80}>
-          <div className="skills-grid">
-            {groups.map((group) => (
-              <article className="skill-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <div>
-                  {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
+        <div className="skills-grid">
+          {groups.map((group, index) => (
+            <Reveal key={group.title} delay={70 + index * 55} className="reveal-card-wrap">
+              <article className="skill-group">
+                <div className="skill-group-header">
+                  <h3>{group.title}</h3>
+                  <span className="skill-level-badge">{group.level}</span>
+                </div>
+                {group.note && <p className="skill-group-note">{group.note}</p>}
+                <div className="skill-tags">
+                  {group.skills.map((skill) => (
+                    <span key={skill}>{skill}</span>
+                  ))}
                 </div>
               </article>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

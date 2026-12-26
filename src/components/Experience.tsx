@@ -37,10 +37,10 @@ export default function Experience() {
             <h2>Work & learning <span>history.</span></h2>
           </header>
         </Reveal>
-        <Reveal delay={80}>
-          <div className="timeline">
-            {experiences.map((item) => (
-              <article className="timeline-entry" key={item.title}>
+        <div className="timeline">
+          {experiences.map((item, index) => (
+            <Reveal key={item.title} delay={70 + index * 60}>
+              <article className="timeline-entry">
                 <time>{item.period}</time>
                 <div>
                   <p className="kicker">{item.type}</p>
@@ -48,9 +48,9 @@ export default function Experience() {
                   <p>{item.description}</p>
                 </div>
               </article>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

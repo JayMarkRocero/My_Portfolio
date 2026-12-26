@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
-const VISITOR_KEY = 'portfolio:visitors'
+const VISITOR_KEY = 'portfolio:pageviews'
 
 function getKvConfig() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
@@ -9,12 +9,14 @@ function getKvConfig() {
   return { url: url.replace(/\/+$/, ''), token }
 }
 
-async function callKv(url: string, token: string, command: string) {
-  const res = await fetch(`${url}/${command}/${encodeURIComponent(VISITOR_KEY)}`, {
+async function callKv(url: string, token: string, command: 'INCR' | 'GET') {
+  const res = await fetch(url, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
     },
+    body: JSON.stringify([command, VISITOR_KEY]),
   })
   if (!res.ok) {
     throw new Error(`KV request failed with status ${res.status}`)
@@ -31,18 +33,25 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const kv = getKvConfig()
   if (!kv) {
     res.statusCode = 200
-    res.end(JSON.stringify({ count: null, configured: false }))
+    res.end(JSON.stringify({ count: null, configured: false, metric: 'page_views' }))
     return
   }
 
   try {
-    const command = req.method === 'POST' ? 'incr' : 'get'
+    const command = req.method === 'POST' ? 'INCR' : 'GET'
     const count = await callKv(kv.url, kv.token, command)
     res.statusCode = 200
-    res.end(JSON.stringify({ count, configured: true }))
+    res.end(JSON.stringify({ count, configured: true, metric: 'page_views' }))
   } catch (error) {
-    console.error('Visitor counter error:', error)
+    console.error('Page view counter error:', error)
     res.statusCode = 500
-    res.end(JSON.stringify({ count: null, configured: true, error: 'Failed to update visitor count' }))
+    res.end(
+      JSON.stringify({
+        count: null,
+        configured: true,
+        metric: 'page_views',
+        error: 'Failed to update page view count',
+      }),
+    )
   }
 }

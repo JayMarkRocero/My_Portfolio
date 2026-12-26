@@ -4,8 +4,8 @@ import Reveal from './Reveal'
 const facts = [
   { icon: GraduationCap, label: 'Degree', value: 'BSIT · Expected 2027' },
   { icon: MapPin, label: 'Location', value: 'Philippines' },
-  { icon: Briefcase, label: 'Status', value: 'Open to opportunities' },
-  { icon: Code2, label: 'Focus', value: 'Web & mobile development' },
+  { icon: Briefcase, label: 'Status', value: 'Open to internships & entry-level IT' },
+  { icon: Code2, label: 'Focus', value: 'Frontend, QA & IT Support' },
 ]
 
 export default function About() {
@@ -18,19 +18,34 @@ export default function About() {
             <h2>The person behind <span>the code.</span></h2>
           </header>
         </Reveal>
-        <Reveal delay={80}>
+        <Reveal delay={70}>
           <div className="about-layout">
-            <div className="about-copy">
-              <p>I'm a fourth-year Bachelor of Science in Information Technology student at Batangas State University, specializing in Service Management.</p>
-              <p>My work combines clean frontend engineering with practical system design. I enjoy turning complex workflows into clear, reliable interfaces and continuously improving the way teams and users interact with software.</p>
-              <p>I'm currently seeking internships, freelance work, and opportunities to contribute to meaningful products after graduation.</p>
-            </div>
+            <Reveal variant="left" delay={80} className="reveal-card-wrap">
+              <div className="about-copy">
+                <p>
+                  I am a fourth-year Bachelor of Science in Information Technology student majoring in
+                  Service Management at Batangas State University.
+                </p>
+                <p>
+                  I have experience developing frontend interfaces and working on academic and personal
+                  software projects using technologies such as React, TypeScript, and Flutter. I am
+                  also familiar with backend fundamentals, databases, and software testing.
+                </p>
+                <p>
+                  I am interested in frontend development, IT support, and quality assurance, and I am
+                  continuously improving my technical skills as I prepare for internships and
+                  entry-level opportunities in IT.
+                </p>
+              </div>
+            </Reveal>
             <div className="facts-grid">
-              {facts.map(({ icon: Icon, label, value }) => (
-                <div className="fact-card" key={label}>
-                  <Icon size={19} strokeWidth={1.7} />
-                  <div><p>{label}</p><strong>{value}</strong></div>
-                </div>
+              {facts.map(({ icon: Icon, label, value }, index) => (
+                <Reveal key={label} delay={110 + index * 55} className="reveal-card-wrap">
+                  <div className="fact-card">
+                    <Icon size={19} strokeWidth={1.7} />
+                    <div><p>{label}</p><strong>{value}</strong></div>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>

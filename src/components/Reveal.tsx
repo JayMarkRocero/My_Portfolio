@@ -1,19 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
+type RevealVariant = 'up' | 'left' | 'right' | 'fade'
+
 type RevealProps = {
   children: ReactNode
   className?: string
   delay?: number
+  variant?: RevealVariant
 }
 
-export default function Reveal({ children, className = '', delay = 0 }: RevealProps) {
+export default function Reveal({
+  children,
+  className = '',
+  delay = 0,
+  variant = 'up',
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) {
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
       setVisible(true)
       return
     }
@@ -28,7 +36,7 @@ export default function Reveal({ children, className = '', delay = 0 }: RevealPr
           observer.unobserve(entry.target)
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' },
     )
 
     observer.observe(node)
@@ -38,7 +46,7 @@ export default function Reveal({ children, className = '', delay = 0 }: RevealPr
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      className={`reveal reveal--${variant} ${visible ? 'is-visible' : ''} ${className}`.trim()}
       style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}

@@ -8,7 +8,6 @@ import {
   Trophy,
   FolderKanban,
   Shapes,
-  BadgeCheck,
   Mail,
 } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
@@ -26,7 +25,6 @@ const links = [
   { label: 'Achievements', href: '#achievements', icon: Trophy },
   { label: 'Projects', href: '#projects', icon: FolderKanban },
   { label: 'Skills', href: '#skills', icon: Shapes },
-  { label: 'Certifications', href: '#certifications', icon: BadgeCheck },
   { label: 'Contact', href: '#contact', icon: Mail },
 ]
 

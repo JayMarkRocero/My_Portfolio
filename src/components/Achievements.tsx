@@ -6,7 +6,7 @@ type Achievement = {
   title: string
   issuer: string
   code?: string
-  date: string
+  dates: string[]
   status: string
   description: string
   badgeNote?: string
@@ -15,30 +15,32 @@ type Achievement = {
 
 const achievements: Achievement[] = [
   {
-    title: 'PhilNITS Passer',
+    title: 'PhilNITS Information Technology Passport Examination Passer',
     issuer: 'Philippine National IT Standards (PhilNITS)',
-    date: 'Result received: November 26, 2026',
+    dates: ['Examination date: October 25, 2026', 'Result received: November 26, 2026'],
     status: 'Passed',
-    description: 'Successfully passed the PhilNITS examination.',
+    description: 'Successfully passed the PhilNITS Information Technology Passport examination.',
     brand: 'philnits',
   },
   {
     title: 'Red Hat Application Development I: Programming in Java EE 7.0',
-    issuer: 'Red Hat Training',
+    issuer: 'Red Hat Training · Professional Development',
     code: 'AD183',
-    date: 'July 25 – August 31, 2026',
+    dates: ['Completion period: July 25 – August 31, 2026'],
     status: 'Completed (100%)',
-    description: 'Completed Red Hat Application Development I coursework covering Java EE 7.0 application development.',
+    description:
+      'Completed Red Hat Application Development I training coursework covering Java EE 7.0 application development.',
     badgeNote: 'Downloadable digital badge available',
     brand: 'redhat',
   },
   {
     title: 'Red Hat OpenShift Development I: Introduction to Containers with Podman 4.18',
-    issuer: 'Red Hat Training',
+    issuer: 'Red Hat Training · Professional Development',
     code: 'DO188',
-    date: 'June 24 – July 31, 2026',
+    dates: ['Completion period: June 24 – July 31, 2026'],
     status: 'Completed (100%)',
-    description: 'Completed Red Hat OpenShift Development I coursework introducing containers with Podman 4.18.',
+    description:
+      'Completed Red Hat OpenShift Development I training coursework introducing containers with Podman 4.18.',
     badgeNote: 'Downloadable digital badge available',
     brand: 'redhat',
   },
@@ -54,10 +56,10 @@ export default function Achievements() {
             <h2>Achievements & <span>Professional Development.</span></h2>
           </header>
         </Reveal>
-        <Reveal delay={80}>
-          <div className="achievements-grid">
-            {achievements.map((item) => (
-              <article className="achievement-card" key={item.title}>
+        <div className="achievements-grid">
+          {achievements.map((item, index) => (
+            <Reveal key={item.title} delay={70 + index * 70} className="reveal-card-wrap">
+              <article className="achievement-card">
                 <div className="achievement-top">
                   <div className={`achievement-icon ${item.brand === 'redhat' ? 'is-redhat' : ''}`}>
                     {item.brand === 'redhat' ? <SiRedhat size={20} /> : <Award size={20} strokeWidth={1.8} />}
@@ -73,9 +75,11 @@ export default function Achievements() {
                 <h3>{item.title}</h3>
                 <p className="achievement-description">{item.description}</p>
                 <div className="achievement-meta">
-                  <span>
-                    <Calendar size={13} /> {item.date}
-                  </span>
+                  {item.dates.map((dateLine) => (
+                    <span key={dateLine}>
+                      <Calendar size={13} /> {dateLine}
+                    </span>
+                  ))}
                   {item.badgeNote && (
                     <span className="achievement-badge-note">
                       <BadgeCheck size={13} /> {item.badgeNote}
@@ -83,9 +87,9 @@ export default function Achievements() {
                   )}
                 </div>
               </article>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -4,11 +4,12 @@ import Reveal from './Reveal'
 const projects = [
   {
     title: 'Rosario Dairy — Inventory & POS',
-    category: 'Capstone · Full-stack',
+    category: 'Capstone · Featured',
+    featured: true,
     description:
-      'Design and Implementation of Integrated Inventory and POS System with Predictive Analytics for Rosario Dairy — an integrated inventory and point-of-sale system for a family-owned dairy business, with staff workflows and SARIMA-based predictive analytics.',
-    role: 'Frontend Developer',
-    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts'],
+      'Design and Implementation of Integrated Inventory and POS System with Predictive Analytics for Rosario Dairy. Developed with our capstone group in collaboration with a client. Built frontend interfaces for inventory management, point-of-sale workflows, and analytics dashboards, connected frontend components to backend services, and collaborated on development and testing.',
+    role: 'Frontend Developer (Group Capstone)',
+    tech: ['React', 'TypeScript', 'Django', 'PostgreSQL'],
     github: 'https://github.com/JayMarkRocero/Rosario-Dairy-Capstone',
   },
   {
@@ -42,9 +43,9 @@ const projects = [
     title: 'Dayflow App',
     category: 'Productivity app',
     description:
-      'A practical productivity application focused on to-do list and task management alongside real-time time and weather information.',
+      'Personal productivity application for to-do list and task management, time and weather information via Open-Meteo API, local task storage using Hive, Riverpod state management, local notifications for reminders, and automated APK builds with GitHub Actions.',
     role: 'Developer',
-    tech: ['Task Management', 'Time Info', 'Weather Info'],
+    tech: ['Flutter', 'Dart', 'Riverpod', 'Hive', 'Open-Meteo API', 'GitHub Actions'],
     github: 'https://github.com/JayMarkRocero/dayflow_app',
   },
 ]
@@ -59,10 +60,12 @@ export default function Projects() {
             <h2>Selected <span>work.</span></h2>
           </header>
         </Reveal>
-        <Reveal delay={80}>
-          <div className="projects-grid">
-            {projects.map((project, index) => (
-              <article className="project-card" key={project.title}>
+        <div className="projects-grid">
+          {projects.map((project, index) => (
+            <Reveal key={project.title} delay={70 + index * 65} className="reveal-card-wrap">
+              <article
+                className={project.featured ? 'project-card project-card--featured' : 'project-card'}
+              >
                 <div className="project-index">{String(index + 1).padStart(2, '0')}</div>
                 <p className="kicker">{project.category}</p>
                 <h3>{project.title}</h3>
@@ -75,9 +78,9 @@ export default function Projects() {
                   </a>
                 </div>
               </article>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )
